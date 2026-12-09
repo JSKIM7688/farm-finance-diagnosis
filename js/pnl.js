@@ -340,7 +340,7 @@ window.FM = window.FM || {};
       if (!x) return ['실습 생산원가 자료가 없습니다. ‘실습용 데이터 불러오기’를 먼저 눌러 주세요.'];
       var unit = x.c.unit === '기타' ? (x.c.unitCustom || '개') : (x.c.unit || '개');
       return [
-        '실습 예시는 <b>' + FM.esc(x.c.product) + '</b>입니다. 총생산비 <b>' + FM.won(x.r.totalWithSelf) +
+        '실습 예시는 <b>' + FM.esc(x.c.product) + '</b>입니다. 한 작기 총생산비 <b>' + FM.won(x.r.totalWithSelf) +
           '</b>, 상품화율 <b>' + (x.r.commercialRate === null ? '–' : FM.pct(x.r.commercialRate)) + '</b>, 1' + FM.esc(unit) + '당 원가 <b>' +
           (x.r.perUnit === null ? '–' : FM.won(x.r.perUnit)) + '</b>이 들어 있습니다.',
         '<b>상품화율</b>은 “수확한 100kg 중 실제로 팔 수 있는 비율”입니다. 실습은 총수확 ' + FM.num(x.r.totalYield) + FM.esc(unit) + ' 중 ' +

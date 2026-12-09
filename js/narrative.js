@@ -284,7 +284,8 @@ window.FM = window.FM || {};
       var r = x.r;
       var name = x.c.product || '상품';
       var unit = x.c.unit === '기타' ? (x.c.unitCustom || '개') : (x.c.unit || '개');
-      var s = FM.esc(name) + '는 총생산비 ' + won(r.totalWithSelf) +
+      var season = x.c.season ? ' (' + FM.esc(x.c.season) + ')' : '';
+      var s = '‘' + FM.esc(name) + '’' + season + ' 한 작기 총생산비는 ' + won(r.totalWithSelf) +
         ', 상품화율 ' + (r.commercialRate === null ? '미입력' : pct(r.commercialRate)) +
         ', 1' + FM.esc(unit) + '당 원가 ' + (r.perUnit === null ? '계산 불가' : won(r.perUnit)) + '입니다.';
       if (r.unknownCount) {
@@ -787,7 +788,8 @@ window.FM = window.FM || {};
         var r = x.r;
         var name = x.c.product || '상품';
         var unit = x.c.unit === '기타' ? (x.c.unitCustom || '개') : (x.c.unit || '개');
-        var bits = ['- [원가] ' + name + ': 총생산비 ' + won(r.totalWithSelf) +
+        var season = x.c.season ? ' (' + x.c.season + ')' : '';
+        var bits = ['- [원가] ' + name + season + ': 한 작기 총생산비 ' + won(r.totalWithSelf) +
           ', 상품화율 ' + (r.commercialRate === null ? '미입력' : pct(r.commercialRate)) +
           ', 1' + unit + '당 원가 ' + (r.perUnit === null ? '계산 불가' : won(r.perUnit)) + '(자가노동비 포함) / ' +
           (r.perUnitNoSelf === null ? '–' : won(r.perUnitNoSelf)) + '(제외)'];

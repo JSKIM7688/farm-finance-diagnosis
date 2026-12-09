@@ -64,7 +64,7 @@ window.FM = window.FM || {};
       (typeof FM.narrativeActionsHTML === 'function' ? FM.narrativeActionsHTML() : '');
 
     var costRows = costs.length ?
-      '<div class="table-scroll"><table class="data"><thead><tr><th>상품</th><th class="num">총생산비</th><th class="num">상품화율</th><th class="num">1개당 원가(자가노동 포함)</th><th class="num">1개당 원가(제외)</th></tr></thead><tbody>' +
+      '<div class="table-scroll"><table class="data"><thead><tr><th>상품</th><th class="num">한 작기 총생산비</th><th class="num">상품화율</th><th class="num">1개당 원가(자가노동 포함)</th><th class="num">1개당 원가(제외)</th></tr></thead><tbody>' +
         costs.map(function (c) {
           var r = FM.costCalc(c);
           var u = c.unit === '기타' ? (c.unitCustom || '개') : (c.unit || '개');

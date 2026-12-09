@@ -88,7 +88,8 @@ window.FM = window.FM || {};
     var lines = list.map(function (c) {
       var r = FM.costCalc(c);
       var u = c.unit === '기타' ? (c.unitCustom || '개') : (c.unit || '개');
-      return '- ' + (c.product || '(상품명 없음)') + ': 총생산비 ' + FM.won(r.totalWithSelf) +
+      var season = c.season ? ' (' + c.season + ')' : '';
+      return '- ' + (c.product || '(상품명 없음)') + season + ': 한 작기 총생산비 ' + FM.won(r.totalWithSelf) +
         ', 상품화율 ' + (r.commercialRate === null ? '–' : FM.pct(r.commercialRate)) +
         ', 1' + u + '당 원가 ' + (r.perUnit === null ? '계산 불가' : FM.won(r.perUnit)) + '(자가노동비 포함) / ' +
         (r.perUnitNoSelf === null ? '–' : FM.won(r.perUnitNoSelf)) + '(제외)' +
